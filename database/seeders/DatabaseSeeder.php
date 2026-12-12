@@ -30,7 +30,7 @@ class DatabaseSeeder extends Seeder
         ]);
 
 
-        $this->call([CategorySeeder::class, BookSeeder::class]);
+        $this->call([CategorySeeder::class, BookSeeder::class, BookStorySeeder::class, FeaturedBookSeeder::class]);
         Book::factory()->count(50)->create();
     }
 }

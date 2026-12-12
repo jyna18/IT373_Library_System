@@ -13,8 +13,20 @@ class CategorySeeder extends Seeder
      */
     public function run(): void
     {
-        foreach (['Fiction', 'Reference', 'Filipiniana'] as $name) {
-            Category::create(['name' => $name]);
+        $categories = [
+            'Horror',
+            'Romance',
+            'Fiction',
+            'Adventure',
+            'Fantasy',
+            "Children's Reading",
+            'Action',
+        ];
+
+        foreach ($categories as $name) {
+            Category::firstOrCreate(['name' => $name]);
         }
+
+        Category::whereNotIn('name', $categories)->whereDoesntHave('books')->delete();
     }
 }

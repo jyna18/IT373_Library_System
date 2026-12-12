@@ -4,6 +4,8 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+use App\Models\Category;
 
 class StoreBookRequest extends FormRequest
 {
@@ -25,9 +27,20 @@ class StoreBookRequest extends FormRequest
         return [
             'title'  => 'required|string|max:255',
             'author' => 'required|string|max:255',
+            'synopsis' => 'nullable|string',
+            'introduction' => 'nullable|string|max:1000',
+            'full_story' => 'nullable|string|min:200',
+            'source_url' => 'nullable|url|max:2048',
             'year'   => 'nullable|integer|min:1000',
-            'category_id' => 'nullable|exists:categories,id',
-            'cover' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'category_id' => [
+                'required',
+                'integer',
+                Rule::in(Category::whereIn('name', [
+                    'Horror', 'Romance', 'Fiction', 'Adventure', 'Fantasy',
+                    "Children's Reading", 'Action',
+                ])->pluck('id')->all()),
+            ],
+            'cover' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ];
     }
 }

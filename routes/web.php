@@ -20,6 +20,13 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::get('/books/{book}/read/{chapter}', [BookController::class, 'read'])
+    ->name('books.read');
+
+Route::post('/books/{book}/rate', [BookController::class, 'rate'])
+    ->middleware('auth')
+    ->name('books.rate');
+
 Route::resource('books', BookController::class);
 
 Route::middleware('auth')->group(function () {

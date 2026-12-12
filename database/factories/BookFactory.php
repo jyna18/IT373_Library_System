@@ -22,6 +22,7 @@ class BookFactory extends Factory
         return [
             'title'  => fake()->sentence(3),
             'author' => fake()->name(),
+            'synopsis' => fake()->paragraph(),
             'year'   => fake()->numberBetween(1900, 2026),
             'category_id' => Category::inRandomOrder()->value('id'),
         ];
